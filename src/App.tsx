@@ -1,5 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
-import { useState } from "react";
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Resume } from "./components/Resume";
@@ -11,7 +10,7 @@ import { Toaster } from "sonner";
 
 function AppContent() {
   const location = useLocation();
-  const [activeSection, setActiveSection] = useState("about-me");
+  const navigate = useNavigate();
 
   const getActiveSection = () => {
     const pathMap: { [key: string]: string } = {
@@ -30,7 +29,7 @@ function AppContent() {
       "projects": "/projects",
       "contact": "/contact",
     };
-    window.location.href = pathMap[sectionId] || "/";
+    navigate(pathMap[sectionId] || "/");
   };
 
   return (
