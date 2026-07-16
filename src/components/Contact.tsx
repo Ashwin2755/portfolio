@@ -4,10 +4,31 @@ import { useState } from "react";
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
 
-// EmailJS Configuration
-const EMAILJS_SERVICE_ID = "service_ash076";
-const EMAILJS_TEMPLATE_ID = "template_jhrodgi";
-const EMAILJS_PUBLIC_KEY = "qGGXyXjIQoVtOI7Yo";
+const CONTACT_EMAIL = "s.ashwin07609@gmail.com";
+
+const EMAILJS_SERVICE_ID = "service_hso4jic";
+const EMAILJS_TEMPLATE_ID = "template_kg7j5km";
+const EMAILJS_PUBLIC_KEY = "2AAeipte0v1qvOqUl";
+
+const buildMailtoLink = (data: {
+  firstName: string;
+  lastName: string;
+  email: string;
+  subject: string;
+  message: string;
+}) => {
+  const subject = encodeURIComponent(data.subject || "Portfolio contact request");
+  const body = encodeURIComponent(
+    [
+      `Name: ${data.firstName} ${data.lastName}`.trim(),
+      `Email: ${data.email}`,
+      "",
+      data.message,
+    ].join("\n")
+  );
+
+  return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+};
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -22,28 +43,38 @@ export function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name: `${formData.firstName} ${formData.lastName}`,
-          from_email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-          to_email: "s.ashwinb.ecse@gmail.com",
-        },
-        EMAILJS_PUBLIC_KEY
-      );
-      
-      // Show success toast
-      toast.success("Message sent successfully!", {
-        description: "Thank you for reaching out. I'll get back to you soon!",
-        duration: 4000,
-      });
-      
-      // Reset form
+      if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY) {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            first_name: formData.firstName,
+            last_name: formData.lastName,
+            email: formData.email,
+            subject: formData.subject,
+            message: formData.message,
+            to_email: CONTACT_EMAIL,
+            reply_to: formData.email,
+            from_name: `${formData.firstName} ${formData.lastName}`.trim(),
+            from_email: formData.email,
+          },
+          EMAILJS_PUBLIC_KEY
+        );
+
+        toast.success("Message sent successfully!", {
+          description: "Thank you for reaching out. I'll get back to you soon!",
+          duration: 4000,
+        });
+      } else {
+        window.location.href = buildMailtoLink(formData);
+        toast.success("Opening your email app", {
+          description: `Send the message to ${CONTACT_EMAIL} from your mail client.`,
+          duration: 4000,
+        });
+      }
+
       setFormData({
         firstName: "",
         lastName: "",
@@ -52,9 +83,11 @@ export function Contact() {
         message: "",
       });
     } catch (error) {
-      console.error("EmailJS Error:", error);
-      toast.error("Failed to send message", {
-        description: "Please try again or email me directly at s.ashwinb.ecse@gmail.com",
+      console.error("Email send error:", error);
+
+      window.location.href = buildMailtoLink(formData);
+      toast.success("Opening your email app", {
+        description: `Email draft opened for ${CONTACT_EMAIL}.`,
         duration: 4000,
       });
     } finally {
@@ -182,6 +215,7 @@ export function Contact() {
               </motion.button>
             </div>
           </form>
+
         </motion.div>
       </div>
     </section>

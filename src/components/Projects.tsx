@@ -8,7 +8,6 @@ export function Projects() {
       description:
         "Developed a secure online voting system for college use that allows students to vote digitally with role-based access for admins and voters. Implemented user authentication, candidate management, vote casting, and result calculation using MongoDB, Express.js, React, and Node.js. Built RESTful APIs and integrated the database to ensure vote integrity, data security, and accurate result generation.",
       image: "/voting-system.jpg",
-      liveDemo: "https://online-voting-system-ecru.vercel.app/",
     },
     {
       name: "Educational Chatbot System Pro (v7.0)",
@@ -67,18 +66,6 @@ export function Projects() {
                   <h3 className="text-gray-900 mb-2">{project.name}</h3>
                   <p className="text-[#3B82F6] mb-4">{project.role}</p>
                   <p className="text-gray-600 leading-relaxed mb-4">{project.description}</p>
-                  {project.liveDemo && (
-                    <div className="flex justify-center mt-4">
-                      <a
-                        href={project.liveDemo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-6 py-2 text-sm bg-[#3B82F6] text-white rounded-lg hover:bg-[#2563EB] transition-all hover:shadow-lg"
-                      >
-                        Live Demo →
-                      </a>
-                    </div>
-                  )}
                 </div>
 
                 <div className="md:col-span-2">
