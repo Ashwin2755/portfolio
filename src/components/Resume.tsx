@@ -13,8 +13,8 @@ export function Resume() {
 
   const handleDownloadCV = () => {
     const link = document.createElement('a');
-    link.href = '/Ashwin%20newResume.pdf';
-    link.download = 'Ashwin newResume.pdf';
+    link.href = '/Ashwin(deloitte)resume.pdf';
+    link.download = 'Ashwin(deloitte)resume.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
