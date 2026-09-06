@@ -13,15 +13,15 @@ export function Resume() {
 
   const handleDownloadCV = () => {
     const link = document.createElement('a');
-    link.href = '/Ashwin(deloitte)resume.pdf';
-    link.download = 'Ashwin(deloitte)resume.pdf';
+    link.href = '/Ashwin_S_Resume(HR).pdf';
+    link.download = 'Ashwin_S_Resume(HR).pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
   const education = [
     {
-      year: "2021 - 2025",
+      year: "2023 - 2027",
       degree: "Bachelor of Engineering in Computer Science",
       institution: "Nandha Engineering College",
       location: "Tamil Nadu, India",
@@ -196,6 +196,7 @@ export function Resume() {
                   <ul className="space-y-2">
                     <li className="text-gray-700 font-medium">➤ MYSQL</li>
                     <li className="text-gray-700 font-medium">➤ Mongo DB</li>
+                    <li className="text-gray-700 font-medium">➤ Firebase</li>
                   </ul>
                 </div>
 

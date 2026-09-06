@@ -3,6 +3,13 @@ import { motion } from "motion/react";
 export function Projects() {
   const projects = [
     {
+      name: "Dayflow Human Resource Management System",
+      role: "Full Stack Developer (React + Firebase)",
+      description:
+        "Dayflow is a Human Resource Management System for small-to-mid-size organizations that digitizes core HR operations. Employees can check in and out, apply for leave, and view their profile and payroll, while HR Admins manage the employee directory, review organization-wide attendance, approve or reject leave requests with comments, and control payroll structure across the team. Built with React and Firebase Authentication and Firestore, with role-based routing and access control, and deployed on Firebase Hosting.",
+      image: "/hr.png",
+    },
+    {
       name: "Online Voting System",
       role: "Full Stack Developer(MERN Stack)",
       description:
